@@ -1,0 +1,9 @@
+TP4_From_Class_Diagrams_to_Java/
+  pom.xml
+  README.md
+  ANSWERS.md
+  src/main/java/library/model/ (9 Java classes/enums)
+  src/test/java/library/model/ModelTest.java
+  uml/library-model.puml
+  uml/library-design.puml
+  uml/object-diagram.puml
