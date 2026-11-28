@@ -22,4 +22,13 @@ With separate `StudentMember` and `TeacherMember` subclasses, an existing object
 
 ## (f) Which associations are bidirectional? What does a bidirectional association cost?
 
-The implementation makes the `Book`–`Author` association bidirectional, and also keeps the `Member`–`Loan`, `Copy`–`Loan`, `Member`–`Reservation`, and `Book`–`Reservation` links accessible from both relevant sides. Bidirectional associations cost extra memory and implementation complexity. Every relationship update must update both ends, otherwise the object graph can become inconsistent.
+The implementation makes the Book-Author and Book-Copy associations bidirectional, and also keeps the Member-Loan, Copy-Loan, Member-Reservation, and Book-Reservation links accessible from both relevant sides. Bidirectional associations cost extra memory and implementation complexity. Every relationship update must update both ends, otherwise the object graph can become inconsistent.
+
+Navigability Table
+Association |End 1 → End 2 (Navigable?)| End 2 → End 1  (Navigable?) |Directionality |Notes / Attributes & Roles |
+Member — Loan |Yes (loans) |Yes (member) |Bidirectional 1 to 0..|*
+Loan — Copy| Yes (copy)| Yes (loans) |Bidirectional| 0..* to 1|
+Book — Copy |Yes (copies)| Yes (book) |Bidirectional| 1 to 0..*|
+Book — Author| Yes (authors) |Yes (books)| Bidirectional| 0..* |to 1..*
+Member — Reservation| Yes (reservations) |Yes (member) |Bidirectional| 1 to 0..*|
+Reservation — Book |Yes (book) |Yes (reservations) |Bidirectional |0..* to 1|

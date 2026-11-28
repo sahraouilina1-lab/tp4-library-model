@@ -1,5 +1,5 @@
 package library.model;
-
+import java.util.Comparator;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -56,14 +56,23 @@ public class Book {
     }
 
     void registerReservation(Reservation reservation) {
-        reservations.add(Objects.requireNonNull(reservation, "reservation"));
+    Reservation r = Objects.requireNonNull(reservation, "reservation");
+    if (!reservations.contains(r)) {
+        reservations.add(r);
     }
+    reservations.sort(Comparator.comparing(Reservation::getDate));
+}
 
+public Reservation firstReservation() {
+    if (reservations.isEmpty()) {
+        return null;
+    }
+    reservations.sort(Comparator.comparing(Reservation::getDate));
+    return reservations.get(0);
+}
     public int availableCopies() {
         return (int) copies.stream().filter(Copy::isAvailable).count();
     }
 
-    public Reservation firstReservation() {
-        return reservations.isEmpty() ? null : reservations.get(0);
-    }
+    
 }
